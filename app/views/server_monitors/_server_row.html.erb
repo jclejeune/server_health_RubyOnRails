@@ -1,0 +1,64 @@
+<% checks = server.recent_checks %>
+<% latest_check = checks.last %>
+
+<article id="<%= dom_id(server) %>" class="server-row">
+  <div class="server-meta">
+    <div class="server-line">
+      <span>URL server</span>
+      <strong><%= server.url %></strong>
+    </div>
+
+    <div class="server-line">
+      <span>Ping</span>
+      <strong>
+        <% if latest_check&.latency_ms %>
+          <%= latest_check.latency_ms %> ms
+        <% else %>
+          —
+        <% end %>
+      </strong>
+    </div>
+
+    <div class="server-line">
+      <span>Last update</span>
+      <strong>
+        <% if latest_check %>
+          <%= latest_check.created_at.in_time_zone("Europe/Paris").strftime("%d/%m/%Y %H:%M") %>
+        <% else %>
+          —
+        <% end %>
+      </strong>
+    </div>
+  </div>
+
+  <div class="status-history">
+    <% (ServerMonitor::DISPLAY_HISTORY_SIZE - checks.size).times do %>
+      <span class="status-box status-unknown"></span>
+    <% end %>
+
+    <% checks.each do |check| %>
+      <span
+        class="status-box <%= check.up? ? "status-up" : "status-down" %>"
+        title="<%= check.up? ? "UP" : "DOWN" %> — <%= check.created_at.in_time_zone("Europe/Paris").strftime("%d/%m/%Y %H:%M") %>">
+      </span>
+    <% end %>
+  </div>
+
+  <div class="server-actions">
+    <%= link_to "👁", server,
+          class: "action-btn action-show",
+          title: "Voir le serveur" %>
+
+    <%= link_to "✎", edit_server_monitor_path(server),
+          class: "action-btn action-edit",
+          title: "Modifier le serveur" %>
+
+    <%= button_to "🗑", server,
+          method: :delete,
+          class: "action-btn action-delete",
+          title: "Supprimer ce serveur",
+          form: {
+            data: { turbo_confirm: "Supprimer ce serveur ?" }
+          } %>
+  </div>
+</article>
