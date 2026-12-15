@@ -2,6 +2,7 @@ require "test_helper"
 
 class ServerMonitorsControllerTest < ActionDispatch::IntegrationTest
   setup do
+    sign_in_as users(:one)
     @server_monitor = server_monitors(:one)
   end
 

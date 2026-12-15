@@ -7,6 +7,7 @@ class ServerMonitor < ApplicationRecord
 
   def recent_checks
     server_checks
+      .where(created_at: Rails.application.config.x.server_health_started_at..)
       .reorder(created_at: :desc, id: :desc)
       .limit(DISPLAY_HISTORY_SIZE)
       .reverse
