@@ -1,24 +1,32 @@
-# README
+# Server Health
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Application Rails qui vérifie si les serveurs web surveillés sont disponibles (`UP`) ou indisponibles (`DOWN`).
 
-Things you may want to cover:
+Les contrôles s'exécutent automatiquement chaque minute. Le tableau de bord affiche le dernier statut, la latence et l'historique, avec une mise à jour en temps réel.
 
-* Ruby version
+## Démarrage
 
-* System dependencies
+Installer les dépendances et préparer les bases de données :
 
-* Configuration
+```powershell
+bundle install
+bundle exec ruby bin/rails db:prepare
+```
 
-* Database creation
+Dans un premier terminal, démarrer l'application :
 
-* Database initialization
+```powershell
+bundle exec ruby bin/rails server
+```
 
-* How to run the test suite
+Dans un second terminal, démarrer les tâches d'arrière-plan :
 
-* Services (job queues, cache servers, search engines, etc.)
+```powershell
+bundle exec ruby bin/jobs
+```
 
-* Deployment instructions
+## Tests
 
-* ...
+```powershell
+bundle exec ruby bin/rails test
+```
