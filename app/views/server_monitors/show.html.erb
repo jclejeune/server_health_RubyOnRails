@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @server_monitor %>
+
+<div>
+  <%= link_to "Edit this server monitor", edit_server_monitor_path(@server_monitor) %> |
+  <%= link_to "Back to server monitors", server_monitors_path %>
+
+  <%= button_to "Destroy this server monitor", @server_monitor, method: :delete %>
+</div>

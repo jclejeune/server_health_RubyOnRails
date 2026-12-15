@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Server monitors" %>
+
+<h1>Server monitors</h1>
+
+<div id="server_monitors">
+  <% @server_monitors.each do |server_monitor| %>
+    <%= render server_monitor %>
+    <p>
+      <%= link_to "Show this server monitor", server_monitor %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New server monitor", new_server_monitor_path %>

@@ -1,0 +1,12 @@
+<% content_for :title, "Editing server monitor" %>
+
+<h1>Editing server monitor</h1>
+
+<%= render "form", server_monitor: @server_monitor %>
+
+<br>
+
+<div>
+  <%= link_to "Show this server monitor", @server_monitor %> |
+  <%= link_to "Back to server monitors", server_monitors_path %>
+</div>

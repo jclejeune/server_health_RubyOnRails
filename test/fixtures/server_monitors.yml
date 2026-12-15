@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  url: MyString
+  user: one
+  published_at: 2026-12-14 16:03:49
+
+two:
+  name: MyString
+  url: MyString
+  user: two
+  published_at: 2026-12-14 16:03:49

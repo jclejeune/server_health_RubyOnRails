@@ -1,0 +1,198 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #073b6b;
+  color: #f5f7fa;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav form {
+  margin: 0;
+}
+
+nav button {
+  padding: 8px 14px;
+  border: 1px solid #6f879b;
+  border-radius: 4px;
+  background: #304255;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.servers-page {
+  min-height: calc(100vh - 60px);
+  padding: 10vh 24px 40px;
+  background: #073b6b;
+}
+
+.servers-panel {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #304255;
+  border: 1px solid #526779;
+}
+
+.servers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.servers-header h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.btn-new {
+  padding: 12px 18px;
+  background: #252b31;
+  border: 1px solid #526779;
+  color: #7dffe4;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.server-list {
+  display: grid;
+  gap: 12px;
+}
+
+.server-row {
+  display: grid;
+  grid-template-columns: 220px minmax(300px, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 18px;
+  background: #282c30;
+}
+
+.server-meta {
+  display: grid;
+  gap: 8px;
+}
+
+.server-line {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.server-line strong {
+  overflow-wrap: anywhere;
+}
+
+.server-line span {
+  color: #d2d8df;
+}
+
+.status-history {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.status-box {
+  display: inline-block;
+  width: 22px;
+  height: 28px;
+  flex: 0 0 22px;
+  border: 2px solid #40586a;
+}
+
+.status-unknown {
+  background: #101a22;
+}
+
+.status-up {
+  background: #00e83a;
+}
+
+.status-down {
+  background: #ff1e28;
+}
+
+.server-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.server-actions form {
+  margin: 0;
+}
+
+.action-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #07121b;
+  font: inherit;
+  font-size: 1.25rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action-show {
+  background: #168de2;
+}
+
+.action-edit {
+  background: #00ed28;
+}
+
+.action-delete {
+  background: #fa1717;
+}
+
+.empty-state {
+  padding: 32px;
+  text-align: center;
+  background: #282c30;
+}
+
+.empty-state a {
+  color: #7dffe4;
+}
+
+@media (max-width: 950px) {
+  .servers-page {
+    padding-top: 24px;
+  }
+
+  .server-row {
+    grid-template-columns: 1fr;
+  }
+
+  .status-history {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
